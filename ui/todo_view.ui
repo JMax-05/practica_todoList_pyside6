@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>480</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>✨ My To Do List</string>
+  </property>
+  <property name="objectName">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="contentsMargins">
+     <number>0</number>
+     <number>0</number>
+     <number>0</number>
+     <number>0</number>
+    </property>
+
+    <!-- HEADER FRAME -->
+    <item>
+     <widget class="QFrame" name="headerFrame">
+      <property name="objectName">
+       <string>headerFrame</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <layout class="QVBoxLayout" name="headerLayout">
+       <property name="contentsMargins">
+        <number>24</number>
+        <number>20</number>
+        <number>24</number>
+        <number>16</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="titleLabel">
+         <property name="objectName">
+          <string>titleLabel</string>
+         </property>
+         <property name="text">
+          <string>✨ My To Do List</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="subtitleLabel">
+         <property name="objectName">
+          <string>subtitleLabel</string>
+         </property>
+         <property name="text">
+          <string>Stay organized, stay happy 🌸</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- INPUT FRAME -->
+    <item>
+     <widget class="QFrame" name="inputFrame">
+      <property name="objectName">
+       <string>inputFrame</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <layout class="QVBoxLayout" name="inputLayout">
+       <property name="contentsMargins">
+        <number>20</number>
+        <number>16</number>
+        <number>20</number>
+        <number>16</number>
+       </property>
+       <property name="spacing">
+        <number>10</number>
+       </property>
+
+       <!-- Task Text Input -->
+       <item>
+        <widget class="QLineEdit" name="taskInput">
+         <property name="objectName">
+          <string>taskInput</string>
+         </property>
+         <property name="placeholderText">
+          <string>Write a new task here... 🌷</string>
+         </property>
+         <property name="maxLength">
+          <number>200</number>
+         </property>
+        </widget>
+       </item>
+
+       <!-- Category ComboBox + Priority SpinBox row -->
+       <item>
+        <layout class="QHBoxLayout" name="categoryPriorityLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <widget class="QComboBox" name="categoryCombo">
+           <property name="objectName">
+            <string>categoryCombo</string>
+           </property>
+           <item>
+            <property name="text">
+             <string>🌸 Personal</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>💼 Work</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>🛒 Shopping</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>💪 Health</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>📚 Study</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="priorityLabel">
+           <property name="objectName">
+            <string>priorityLabel</string>
+           </property>
+           <property name="text">
+            <string>Priority:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="prioritySpinBox">
+           <property name="objectName">
+            <string>prioritySpinBox</string>
+           </property>
+           <property name="minimum">
+            <number>1</number>
+           </property>
+           <property name="maximum">
+            <number>5</number>
+           </property>
+           <property name="value">
+            <number>3</number>
+           </property>
+           <property name="toolTip">
+            <string>1 = Low priority, 5 = High priority</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+
+       <!-- Add Button -->
+       <item>
+        <widget class="QPushButton" name="addButton">
+         <property name="objectName">
+          <string>addButton</string>
+         </property>
+         <property name="text">
+          <string>+ Add Task</string>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- FILTER / SEARCH FRAME -->
+    <item>
+     <widget class="QFrame" name="filterFrame">
+      <property name="objectName">
+       <string>filterFrame</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <layout class="QHBoxLayout" name="filterLayout">
+       <property name="contentsMargins">
+        <number>20</number>
+        <number>10</number>
+        <number>20</number>
+        <number>10</number>
+       </property>
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QLineEdit" name="searchInput">
+         <property name="objectName">
+          <string>searchInput</string>
+         </property>
+         <property name="placeholderText">
+          <string>🔍 Search tasks...</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="showCompletedCheck">
+         <property name="objectName">
+          <string>showCompletedCheck</string>
+         </property>
+         <property name="text">
+          <string>Show done</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- TASK LIST -->
+    <item>
+     <widget class="QListWidget" name="taskList">
+      <property name="objectName">
+       <string>taskList</string>
+      </property>
+      <property name="alternatingRowColors">
+       <bool>false</bool>
+      </property>
+      <property name="selectionMode">
+       <enum>QAbstractItemView::SingleSelection</enum>
+      </property>
+      <property name="verticalScrollMode">
+       <enum>QAbstractItemView::ScrollPerPixel</enum>
+      </property>
+      <property name="spacing">
+       <number>4</number>
+      </property>
+     </widget>
+    </item>
+
+    <!-- BOTTOM ACTION BAR -->
+    <item>
+     <widget class="QFrame" name="bottomFrame">
+      <property name="objectName">
+       <string>bottomFrame</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <layout class="QHBoxLayout" name="bottomLayout">
+       <property name="contentsMargins">
+        <number>20</number>
+        <number>12</number>
+        <number>20</number>
+        <number>12</number>
+       </property>
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="statsLabel">
+         <property name="objectName">
+          <string>statsLabel</string>
+         </property>
+         <property name="text">
+          <string>0 tasks • 0 done</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="bottomSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="completeButton">
+         <property name="objectName">
+          <string>completeButton</string>
+         </property>
+         <property name="text">
+          <string>✓ Done</string>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="deleteButton">
+         <property name="objectName">
+          <string>deleteButton</string>
+         </property>
+         <property name="text">
+          <string>🗑 Delete</string>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="clearDoneButton">
+         <property name="objectName">
+          <string>clearDoneButton</string>
+         </property>
+         <property name="text">
+          <string>Clear Done</string>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+
+  <!-- STATUS BAR -->
+  <widget class="QStatusBar" name="statusbar">
+   <property name="objectName">
+    <string>statusbar</string>
+   </property>
+  </widget>
+
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

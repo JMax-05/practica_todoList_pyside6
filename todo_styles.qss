@@ -1,0 +1,393 @@
+/* ============================================================
+   todo_styles.qss
+   Paleta: Pink Orchid · Pastel Petal · Blush Pop · Icy Blue · Sky Blue
+   ============================================================ */
+
+/* ---------- Variables simuladas con nombres semánticos ----------
+   #cdb4db  Pink Orchid   → fondo general / header
+   #ffc8dd  Pastel Petal  → frames de entrada / tarjetas
+   #ffafcc  Blush Pop     → botón primario / acentos
+   #bde0fe  Icy Blue      → lista de tareas
+   #a2d2ff  Sky Blue      → hover / selección / barra inferior
+*/
+
+/* ── VENTANA PRINCIPAL ─────────────────────────────────────── */
+QMainWindow {
+    background-color: #cdb4db;
+}
+
+QWidget#centralwidget {
+    background-color: #cdb4db;
+}
+
+/* ── HEADER ────────────────────────────────────────────────── */
+QFrame#headerFrame {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #cdb4db,
+        stop:1 #ffafcc
+    );
+    border: none;
+    border-bottom: 2px solid #ffafcc;
+    border-radius: 0px;
+}
+
+QLabel#titleLabel {
+    font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #5a3060;
+    letter-spacing: 1px;
+}
+
+QLabel#subtitleLabel {
+    font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #8a4a80;
+}
+
+/* ── INPUT FRAME ───────────────────────────────────────────── */
+QFrame#inputFrame {
+    background-color: #ffc8dd;
+    border: none;
+    border-bottom: 1px solid #ffafcc;
+    border-radius: 0px;
+}
+
+/* ── FILTER FRAME ──────────────────────────────────────────── */
+QFrame#filterFrame {
+    background-color: #ffc8dd;
+    border: none;
+    border-bottom: 2px solid #bde0fe;
+    border-radius: 0px;
+}
+
+/* ── BOTTOM FRAME ──────────────────────────────────────────── */
+QFrame#bottomFrame {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #a2d2ff,
+        stop:1 #bde0fe
+    );
+    border: none;
+    border-top: 2px solid #a2d2ff;
+    border-radius: 0px;
+}
+
+QLabel#statsLabel {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #2a5080;
+    font-weight: 600;
+}
+
+/* ── LINE EDIT (QLineEdit) ──────────────────────────────────── */
+QLineEdit {
+    background-color: #ffffff;
+    border: 2px solid #cdb4db;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: #4a2060;
+    selection-background-color: #ffafcc;
+    selection-color: #ffffff;
+}
+
+QLineEdit:focus {
+    border: 2px solid #ffafcc;
+    background-color: #fff5f9;
+}
+
+QLineEdit::placeholder {
+    color: #c0a0c8;
+}
+
+/* ── COMBO BOX ─────────────────────────────────────────────── */
+QComboBox {
+    background-color: #ffffff;
+    border: 2px solid #cdb4db;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #4a2060;
+    min-width: 140px;
+}
+
+QComboBox:hover {
+    border-color: #ffafcc;
+}
+
+QComboBox:focus {
+    border-color: #ffafcc;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+    border-left: 1px solid #cdb4db;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    background-color: #ffc8dd;
+}
+
+QComboBox::down-arrow {
+    width: 12px;
+    height: 12px;
+    image: none;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 6px solid #8a4a80;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #fff5f9;
+    border: 2px solid #ffafcc;
+    border-radius: 10px;
+    selection-background-color: #ffafcc;
+    selection-color: #ffffff;
+    padding: 4px;
+    font-size: 12px;
+    color: #4a2060;
+    outline: none;
+}
+
+/* ── SPIN BOX ──────────────────────────────────────────────── */
+QSpinBox {
+    background-color: #ffffff;
+    border: 2px solid #cdb4db;
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #8a4a80;
+    min-width: 60px;
+}
+
+QSpinBox:focus {
+    border-color: #ffafcc;
+}
+
+QSpinBox::up-button, QSpinBox::down-button {
+    background-color: #ffc8dd;
+    border: none;
+    width: 20px;
+    border-radius: 6px;
+}
+
+QSpinBox::up-button:hover, QSpinBox::down-button:hover {
+    background-color: #ffafcc;
+}
+
+QSpinBox::up-arrow {
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 6px solid #8a4a80;
+    width: 0;
+    height: 0;
+}
+
+QSpinBox::down-arrow {
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 6px solid #8a4a80;
+    width: 0;
+    height: 0;
+}
+
+/* ── CHECK BOX ─────────────────────────────────────────────── */
+QCheckBox {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #4a2060;
+    spacing: 6px;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #cdb4db;
+    border-radius: 5px;
+    background-color: #ffffff;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #ffafcc;
+    background-color: #fff5f9;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #ffafcc;
+    border-color: #ffafcc;
+    image: none;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #ffafcc;
+    border-color: #ff8fb0;
+}
+
+/* ── LIST WIDGET ───────────────────────────────────────────── */
+QListWidget {
+    background-color: #bde0fe;
+    border: none;
+    padding: 8px;
+    outline: none;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+
+QListWidget::item {
+    background-color: #ffffff;
+    color: #3a3060;
+    border: 1.5px solid #cdb4db;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 3px 4px;
+    min-height: 38px;
+}
+
+QListWidget::item:hover {
+    background-color: #ffc8dd;
+    border-color: #ffafcc;
+    color: #5a1050;
+}
+
+QListWidget::item:selected {
+    background-color: #a2d2ff;
+    border-color: #5ab0e0;
+    color: #1a3050;
+    font-weight: 600;
+}
+
+/* Tarea completada — se asigna dinámicamente desde Python con setForeground */
+/* Pero también definimos un color tenue para las que lleven prefijo ✓ */
+
+/* ── SCROLLBAR ─────────────────────────────────────────────── */
+QScrollBar:vertical {
+    background: #bde0fe;
+    width: 8px;
+    margin: 0;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background: #a2d2ff;
+    border-radius: 4px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #cdb4db;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0;
+    background: none;
+}
+
+/* ── BOTONES ───────────────────────────────────────────────── */
+QPushButton {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 8px 18px;
+    border: none;
+}
+
+/* Botón primario: Add Task */
+QPushButton#addButton {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #ffafcc,
+        stop:1 #ff8fb5
+    );
+    color: #ffffff;
+    font-size: 14px;
+    padding: 10px 20px;
+    letter-spacing: 0.5px;
+}
+
+QPushButton#addButton:hover {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #ff8fb5,
+        stop:1 #ff6fa0
+    );
+}
+
+QPushButton#addButton:pressed {
+    background-color: #e07090;
+    padding-top: 11px;
+    padding-bottom: 9px;
+}
+
+/* Botón secundario: Done */
+QPushButton#completeButton {
+    background-color: #a2d2ff;
+    color: #1a3050;
+}
+
+QPushButton#completeButton:hover {
+    background-color: #7abcf0;
+    color: #0a2040;
+}
+
+QPushButton#completeButton:pressed {
+    background-color: #5aa0d8;
+}
+
+/* Botón peligro: Delete */
+QPushButton#deleteButton {
+    background-color: #ffc8dd;
+    color: #8a1040;
+    border: 1.5px solid #ffafcc;
+}
+
+QPushButton#deleteButton:hover {
+    background-color: #ffafcc;
+    color: #6a0030;
+}
+
+QPushButton#deleteButton:pressed {
+    background-color: #ff8fb5;
+}
+
+/* Botón neutro: Clear Done */
+QPushButton#clearDoneButton {
+    background-color: #e8e0f0;
+    color: #6a4a80;
+    border: 1.5px solid #cdb4db;
+}
+
+QPushButton#clearDoneButton:hover {
+    background-color: #cdb4db;
+    color: #3a2050;
+}
+
+QPushButton#clearDoneButton:pressed {
+    background-color: #b890cc;
+}
+
+/* ── LABELS generales ──────────────────────────────────────── */
+QLabel#priorityLabel {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #6a4a80;
+    font-weight: 600;
+}
+
+/* ── STATUS BAR ────────────────────────────────────────────── */
+QStatusBar {
+    background-color: #cdb4db;
+    color: #6a4a80;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 11px;
+    border-top: 1px solid #b890cc;
+}
